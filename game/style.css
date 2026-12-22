@@ -1,0 +1,7 @@
+/* Tidegate Kart GP — full-window canvas, lagoon backdrop while loading. */
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: linear-gradient(160deg, #7fe3d4, #1b8fa8);
+  font-family: system-ui, 'Segoe UI', sans-serif;
+}
+#game { display: block; touch-action: none; cursor: pointer; }
