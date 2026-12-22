@@ -15,7 +15,7 @@ export const RACERS = [
 export function makeKart(i, track) {
   // Two-wide starting grid behind the finish arch, pole on the inside.
   const row = Math.floor(i / 2), col = i % 2;
-  const back = 70 + row * 86;
+  const back = 140 + row * 94;
   const p = track.at(1 - back / track.L, col === 0 ? -42 : 42);
   return {
     i, name: RACERS[i].name, color: RACERS[i].color, suit: RACERS[i].suit,
@@ -25,7 +25,7 @@ export function makeKart(i, track) {
     lap: 1, cp: 0, progress: -back, finished: false, finishTime: 0,
     item: null, shield: 0, boost: 0, magnet: 0, spin: 0, immune: 0,
     drifting: 0, driftCharge: 0, driftDir: 0, offroad: false, surface: 'road',
-    skill: i === 0 ? 1 : 0.90 + ((i * 37) % 10) * 0.014, // spread of AI pace
+    skill: i === 0 ? 1 : 0.93 + ((i * 37) % 10) * 0.012, // spread of AI pace
     latBias: ((i * 53) % 70) - 35, itemTimer: 2 + i, channelPlan: -1,
     wheel: 0, splash: 0,
   };
@@ -93,7 +93,7 @@ export function stepKart(k, input, track, dt, raceLaps, now) {
     k.ang += input.steer * turnRate * dt * (fSpeed < -10 ? -1 : 1);
     k.steerVis += ((k.drifting ? k.driftDir * 0.9 : input.steer) - k.steerVis) * Math.min(1, dt * 10);
 
-    let top = BASE_TOP * surf.top * (k.isPlayer ? 1 : k.skill);
+    let top = BASE_TOP * surf.top * (k.isPlayer ? 1 : k.skill * (k.skillAdj || 1));
     if (k.boost > 0) { top = BASE_TOP * 1.42; k.boost -= dt; }
     if (k.magnet > 0) { top = Math.max(top, BASE_TOP * 1.16); k.magnet -= dt; }
 

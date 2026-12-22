@@ -289,15 +289,16 @@ function stageDemo(kind) {
     R[0].item = 'turbo';
     banner('LAP 1 — WEST GATE OPEN', 'East channel flooded. Watch the gate lights!', 99);
     // frame the whole grid + arch + first item row direction
-    const c = st.track.at(0.995, 0);
-    st.cam.x = c.x; st.cam.y = c.y; st.cam.zoom = 0.92; st.camLock = true;
+    const c = st.track.at(0.99, 0);
+    st.cam.x = c.x + 90; st.cam.y = c.y; st.cam.zoom = 0.98; st.camLock = true;
   } else if (kind === 'race') {
     st.mode = 'race'; st.raceTime = 74.6;
     R.forEach((k, i) => {
-      k.lap = 2; placeKart(k, 0.488 - (i % 4) * 0.006, [-46, 8, 52, -14, 34, -58, 18, -30][i], 400 - i * 9);
+      k.lap = 2; k.itemTimer = 99;
+      placeKart(k, 0.496 - Math.floor(i / 2) * 0.011 - (i % 2) * 0.004, [-46, 30, 52, -16, 12, -58, 44, -34][i], 405 - i * 7);
     });
     applyGates(st.track, 2); st.gateLap = 2;
-    R[0].lap = 2; R[0].drifting = 1; R[0].driftDir = 1; R[0].driftCharge = 1.35; R[0].item = 'magnet';
+    R[0].lap = 2; R[0].boost = 0.95; R[0].item = 'magnet';
     R[1].shield = 8; R[2].boost = 0.8; R[4].item = 'slick';
     st.slicks.push({ x: R[3].x - 70, y: R[3].y + 30, owner: 4, age: 2, life: 26 });
     banner('LAP 2 — EAST GATE OPEN', 'West channel flooded — the shortcut moved!', 99);
@@ -306,15 +307,16 @@ function stageDemo(kind) {
     st.mode = 'race'; st.raceTime = 131.2;
     applyGates(st.track, 2); st.gateLap = 2; // west flooded, east open
     R.forEach((k, i) => {
-      k.lap = 2; placeKart(k, 0.155 - (i % 4) * 0.007, [-44, 16, 54, -12, 36, -56, 4, -28][i], 395 - i * 8);
+      k.lap = 2; k.itemTimer = 99;
+      placeKart(k, 0.158 - Math.floor(i / 2) * 0.011 - (i % 2) * 0.004, [-44, 28, 54, -14, 10, -56, 40, -32][i], 400 - i * 7);
     });
     R[0].item = 'turbo'; R[1].boost = 0.7; R[3].shield = 8;
     banner('🌊 TIDEGATES FLIPPED!', 'EAST GATE OPEN · WEST GATE FLOODED', 99);
     const mid = st.track.channels[0].path[10];
     st.cam.x = (mid.x + R[0].x) / 2; st.cam.y = (mid.y + R[0].y) / 2;
     st.cam.zoom = 0.78; st.camLock = true;
-    const m = st.track.channels[0].path[12];
-    spawnParticles(m.x, m.y, 50, '#7ce7ff', 300, 9, 1.4, 120);
+    const m = st.track.channels[0].path[7];
+    spawnParticles(m.x, m.y, 36, '#7ce7ff', 260, 8, 1.4, 110);
   } else if (kind === 'finish') {
     st.mode = 'results'; st.raceTime = 214.8;
     R.forEach((k, i) => {

@@ -188,7 +188,7 @@ function drawKart(c, k, time) {
   // drift / boost flames behind the kart
   const tier = k.boost > 0 ? 2 : k.drifting ? (k.driftCharge > 1.15 ? 2 : k.driftCharge > 0.45 ? 1 : 0) : -1;
   if (tier >= 0) {
-    const fl = 30 + Math.sin(time * 42 + k.i * 3) * 9 + tier * 16;
+    const fl = 42 + Math.sin(time * 42 + k.i * 3) * 11 + tier * 22;
     const cols = tier === 2 ? ['#ff7b2e', '#ffd23f'] : tier === 1 ? ['#2e9bff', '#aee6ff'] : ['#bfe9ff', '#ffffff'];
     for (const dy of [-11, 11]) {
       c.fillStyle = cols[0];
@@ -241,7 +241,7 @@ function drawKart(c, k, time) {
     text(c, '✦ ✦ ✦', k.x, k.y - 52, 22, '#ffd23f', 'center');
   }
   // name tag; player gets a bouncing arrow too
-  text(c, k.name, k.x, k.y - 40, k.isPlayer ? 21 : 16, k.isPlayer ? '#ffcf3f' : '#ffffff', 'center');
+  if (!k.noTag) text(c, k.name, k.x, k.y - 40, k.isPlayer ? 21 : 16, k.isPlayer ? '#ffcf3f' : '#ffffff', 'center');
   if (k.isPlayer) {
     const bob = Math.sin(time * 5) * 5;
     c.fillStyle = '#ffcf3f';
@@ -392,8 +392,8 @@ function drawHUD(c, W, H, st, time) {
   }
   if (st.mode === 'countdown') {
     const n = Math.ceil(st.countdown);
-    text(c, st.countdown > 0.15 ? String(Math.max(1, n)) : 'GO!', W / 2, H / 2 - 60, 150, '#ffcf3f', 'center');
-    text(c, 'Hold ↑ to launch — SHIFT to drift, SPACE for items', W / 2, H / 2 + 44, 27, '#ffffff', 'center');
+    text(c, st.countdown > 0.15 ? String(Math.max(1, n)) : 'GO!', W / 2, 252, 118, '#ffcf3f', 'center');
+    text(c, 'Hold ↑ to launch — SHIFT to drift, SPACE for items', W / 2, H - 150, 27, '#ffffff', 'center');
   }
 }
 
@@ -495,7 +495,8 @@ function drawResults(c, W, H, st, time) {
   c.fillStyle = 'rgba(5,32,44,0.55)'; c.fillRect(0, 0, W, H);
   const order = st.standings;
   const playerPos = order.findIndex((k) => k.isPlayer) + 1;
-  text(c, playerPos === 1 ? '🏆 YOU WIN THE TIDEGATE GP!' : `FINISHED ${ordinal(playerPos)}`, W / 2, 74, 58, '#ffcf3f', 'center');
+  text(c, playerPos === 1 ? '🏆 YOU WIN THE TIDEGATE GP!' : `FINISHED ${ordinal(playerPos)}`, W / 2, 66, 50, '#ffcf3f', 'center');
+  text(c, `LAP ${st.raceLaps}/${st.raceLaps} · ${fmtTime(st.raceTime)} · west gate ${st.track.channels[0].open ? 'open' : 'flooded'} at the flag`, W / 2, 112, 24, '#dff6ff', 'center');
 
   // podium: 2nd, 1st, 3rd
   const baseY = H * 0.62;
@@ -510,7 +511,7 @@ function drawResults(c, W, H, st, time) {
     text(c, s.label, s.x, baseY - s.h / 2, 64, '#ffffff', 'center');
     // kart on top of the block
     const fake = { ...s.k, x: s.x, y: baseY - s.h - 42, ang: -Math.PI / 2, boost: s.label === '1' ? 1 : 0,
-                   drifting: 0, driftCharge: 0, shield: 0, magnet: 0, spin: 0, steerVis: 0, isPlayer: false };
+                   drifting: 0, driftCharge: 0, shield: 0, magnet: 0, spin: 0, steerVis: 0, isPlayer: false, noTag: true };
     drawKart(c, fake, time);
     text(c, s.k.name, s.x, baseY - s.h - 96, 30, s.k.isPlayer ? '#ffcf3f' : '#ffffff', 'center');
   }
@@ -532,7 +533,7 @@ export function render(c, W, H, st, tracks, time) {
   drawWorld(c, W, H, st, time);
   if (st.mode === 'menu') drawMenu(c, W, H, st, tracks, time);
   else if (st.mode === 'help') { drawHUD(c, W, H, st, time); drawHelp(c, W, H); }
-  else if (st.mode === 'results') { drawHUD(c, W, H, st, time); drawResults(c, W, H, st, time); }
+  else if (st.mode === 'results') drawResults(c, W, H, st, time);
   else {
     drawHUD(c, W, H, st, time);
     if (st.mode === 'pause') {
